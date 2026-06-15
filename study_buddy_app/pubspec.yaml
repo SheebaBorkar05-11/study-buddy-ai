@@ -1,0 +1,28 @@
+name: study_buddy_app
+description: AI Study Buddy - SDG 4 Quality Education
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  provider: ^6.1.2
+  shared_preferences: ^2.2.2
+  file_picker: ^8.0.3
+  flutter_markdown: ^0.7.3
+  google_fonts: ^6.2.1
+  curved_navigation_bar: ^1.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

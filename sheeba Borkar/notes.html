@@ -1,0 +1,171 @@
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Buddy — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .welcome-banner {
+      background: linear-gradient(135deg, #3D2352, #5C3478 60%, rgba(232,133,106,0.3));
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome-banner::after {
+      content: '📚';
+      position: absolute;
+      right: 24px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 56px;
+      opacity: 0.4;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: rgba(61,35,82,0.7);
+      border: 1px solid rgba(155,107,191,0.2);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card .stat-number {
+      font-size: 36px;
+      font-weight: 800;
+      color: #E8856A;
+    }
+    .stat-card .stat-label {
+      font-size: 12px;
+      color: #B88DD4;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .feature-card {
+      background: rgba(61,35,82,0.7);
+      border: 1px solid rgba(155,107,191,0.2);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(232,133,106,0.4);
+    }
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    .feature-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .feature-card p { font-size: 12px; color: #B88DD4; }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Study<span>Buddy</span> 📚</div>
+    <div class="nav-links">
+      <a href="dashboard.html" class="active">Home</a>
+      <a href="chatbot.html">Chat</a>
+      <a href="notes.html">Notes</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="todo.html">To-Do</a>
+      <a href="mental-health.html">Wellness</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <p style="color:#F5BC9F; font-size:13px; font-weight:700; margin-bottom:4px">WELCOME BACK</p>
+      <h1 id="welcome-name" style="font-size:26px; font-weight:800; margin-bottom:6px">Loading...</h1>
+      <p style="color:#D4B3E8; font-size:14px">Ready to make today count? 🌟</p>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid-3">
+      <div class="stat-card">
+        <div class="stat-number" id="streak-count">0</div>
+        <div class="stat-label">🔥 Day Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="tasks-done">0</div>
+        <div class="stat-label">✅ Tasks Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="quizzes-taken">0</div>
+        <div class="stat-label">📝 Quizzes Taken</div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <h3 style="font-size:13px; font-weight:700; color:#B88DD4; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px">Features</h3>
+    <div class="grid-2">
+      <a href="chatbot.html" class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Chatbot</h3>
+        <p>Ask questions, get explanations, or just talk</p>
+      </a>
+      <a href="notes.html" class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Notes & Summaries</h3>
+        <p>Upload PDFs and get instant AI summaries</p>
+      </a>
+      <a href="quiz.html" class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Quiz Generator</h3>
+        <p>Auto-generate MCQs from your notes</p>
+      </a>
+      <a href="schedule.html" class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Study Schedule</h3>
+        <p>AI builds your personalized weekly plan</p>
+      </a>
+      <a href="todo.html" class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>To-Do List</h3>
+        <p>Track tasks and build your study streak</p>
+      </a>
+      <a href="mental-health.html" class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Wellness Corner</h3>
+        <p>Mood check-in, breathing tips, motivation</p>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) window.location.href = 'index.html';
+    document.getElementById('welcome-name').textContent = `Hello, ${user.name}! 👋`;
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* ── Root Variables ── */
+:root {
+  --plum-900: #2D1B3D;
+  --plum-800: #3D2352;
+  --plum-700: #5C3478;
+  --plum-500: #9B6BBF;
+  --plum-300: #D4B3E8;
+  --peach-500: #E8856A;
+  --peach-300: #F5BC9F;
+  --peach-100: #FEF0E8;
+  --text-light: #F7EEFF;
+  --text-muted: #B88DD4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: linear-gradient(160deg, var(--plum-900) 0%, #1a0f2e 100%);
+  color: var(--text-light);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Navbar ── */
+.navbar {
+  background: rgba(61, 35, 82, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(155, 107, 191, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar .logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-light);
+}
+.navbar .logo span { color: var(--peach-500); }
+.nav-links a {
+  color: var(--plum-300);
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--peach-500); }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--peach-500), #d4694f);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+
+.btn-secondary {
+  background: rgba(92, 52, 120, 0.6);
+  color: var(--plum-300);
+  border: 1px solid rgba(155, 107, 191, 0.3);
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(92, 52, 120, 0.9); }
+
+/* ── Cards ── */
+.card {
+  background: rgba(61, 35, 82, 0.7);
+  border: 1px solid rgba(155, 107, 191, 0.2);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Inputs ── */
+input, textarea, select {
+  background: rgba(45, 27, 61, 0.8);
+  border: 1px solid rgba(155, 107, 191, 0.3);
+  color: var(--text-light);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  width: 100%;
+  font-family: 'Nunito', sans-serif;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--peach-500);
+}
+
+/* ── Page Container ── */
+.container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+/* ── Chat Bubbles ── */
+.bubble-user {
+  background: var(--peach-500);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 18px 18px 4px 18px;
+  max-width: 70%;
+  margin-left: auto;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bubble-ai {
+  background: rgba(92, 52, 120, 0.7);
+  color: var(--text-light);
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 4px;
+  max-width: 70%;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Loading Spinner ── */
+.spinner {
+  width: 22px; height: 22px;
+  border: 3px solid rgba(232,133,106,0.3);
+  border-top-color: var(--peach-500);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

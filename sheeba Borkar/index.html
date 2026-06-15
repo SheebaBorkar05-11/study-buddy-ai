@@ -1,0 +1,72 @@
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Buddy — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-box {
+      max-width: 420px;
+      margin: 80px auto;
+      padding: 40px;
+    }
+    .auth-box h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .auth-box p { color: var(--text-muted); margin-bottom: 28px; font-size: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--plum-300); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 28px; }
+    .tab { flex: 1; padding: 10px; text-align: center; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px; border: 1px solid rgba(155,107,191,0.3); color: var(--text-muted); background: transparent; }
+    .tab.active { background: var(--peach-500); color: white; border-color: transparent; }
+    #error-msg { color: #ff8a80; font-size: 13px; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="auth-box card">
+    <div style="font-size:36px; margin-bottom:12px">📚</div>
+    <h1>Study Buddy</h1>
+    <p>Your AI-powered learning companion</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Login</button>
+      <button class="tab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" style="width:100%; margin-top:8px" onclick="login()">Login →</button>
+    </div>
+
+    <div id="register-form" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" style="width:100%; margin-top:8px" onclick="register()">Create Account →</button>
+    </div>
+
+    <p id="error-msg"></p>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

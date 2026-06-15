@@ -1,0 +1,336 @@
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Buddy — Wellness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .mood-btn {
+      background: rgba(61,35,82,0.7);
+      border: 2px solid rgba(155,107,191,0.2);
+      border-radius: 14px;
+      padding: 16px 8px;
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      transition: all 0.2s;
+    }
+    .mood-btn:hover {
+      border-color: #E8856A;
+      background: rgba(92,52,120,0.6);
+      transform: translateY(-2px);
+    }
+    .mood-btn.selected {
+      border-color: #E8856A;
+      background: rgba(232,133,106,0.15);
+    }
+    .mood-emoji { font-size: 30px; display: block; margin-bottom: 6px; }
+    .mood-label { font-size: 11px; color: #B88DD4; font-weight: 700; }
+    .tip-card {
+      background: rgba(61,35,82,0.6);
+      border: 1px solid rgba(155,107,191,0.2);
+      border-left: 4px solid #E8856A;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #D4B3E8;
+    }
+    .ai-response {
+      background: rgba(45,27,61,0.6);
+      border: 1px solid rgba(155,107,191,0.2);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #D4B3E8;
+      display: none;
+    }
+    .breathing-box {
+      background: linear-gradient(135deg, rgba(92,52,120,0.5), rgba(45,27,61,0.8));
+      border: 1px solid rgba(155,107,191,0.2);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .breath-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,133,106,0.5), rgba(92,52,120,0.3));
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #F5BC9F;
+      transition: transform 4s ease-in-out;
+    }
+    .breath-circle.inhale { transform: scale(1.5); }
+    .breath-circle.exhale { transform: scale(1); }
+    .resource-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(61,35,82,0.7);
+      border: 1px solid rgba(155,107,191,0.2);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+    .resource-card:hover { border-color: rgba(232,133,106,0.4); }
+    .resource-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5C3478, #E8856A);
+      display: flex; align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #F5BC9F;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (max-width: 500px) {
+      .mood-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Study<span>Buddy</span> 📚</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Home</a>
+      <a href="chatbot.html">Chat</a>
+      <a href="notes.html">Notes</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="todo.html">To-Do</a>
+      <a href="mental-health.html" class="active">Wellness</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width:720px">
+
+    <h2 style="font-size:22px; font-weight:800; margin-bottom:4px">🧠 Wellness Corner</h2>
+    <p style="color:#B88DD4; font-size:13px; margin-bottom:24px">Your mental health matters as much as your grades. Check in anytime.</p>
+
+    <!-- Mood Check-in -->
+    <div class="card">
+      <p style="font-weight:700; font-size:15px; margin-bottom:4px">How are you feeling right now?</p>
+      <p style="color:#B88DD4; font-size:13px">Pick the mood that feels closest.</p>
+
+      <div class="mood-grid">
+        <button class="mood-btn" onclick="selectMood(this, 'awful', '😭')">
+          <span class="mood-emoji">😭</span>
+          <span class="mood-label">Awful</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood(this, 'stressed', '😰')">
+          <span class="mood-emoji">😰</span>
+          <span class="mood-label">Stressed</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood(this, 'okay', '😐')">
+          <span class="mood-emoji">😐</span>
+          <span class="mood-label">Okay</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood(this, 'good', '🙂')">
+          <span class="mood-emoji">🙂</span>
+          <span class="mood-label">Good</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood(this, 'great', '🤩')">
+          <span class="mood-emoji">🤩</span>
+          <span class="mood-label">Great</span>
+        </button>
+      </div>
+
+      <div id="mood-followup" style="display:none">
+        <label style="display:block; margin-bottom:8px; font-size:13px; font-weight:600; color:#D4B3E8">
+          Want to tell me more? (optional)
+        </label>
+        <textarea id="mood-detail" rows="3" placeholder="e.g. I have 3 exams this week and I'm overwhelmed..."></textarea>
+        <button class="btn-primary" onclick="getMoodSupport()" style="margin-top:12px; width:100%" id="support-btn">
+          💬 Get Support from AI
+        </button>
+      </div>
+
+      <div id="ai-loading" style="display:none; text-align:center; padding:20px">
+        <span class="spinner"></span>
+        <p style="color:#B88DD4; font-size:13px; margin-top:8px">Preparing a response for you...</p>
+      </div>
+
+      <div class="ai-response" id="ai-response"></div>
+    </div>
+
+    <!-- Breathing Exercise -->
+    <div class="section-title">🌬 Breathing Exercise</div>
+    <div class="breathing-box">
+      <p style="color:#D4B3E8; font-size:14px; margin-bottom:4px">4-7-8 Breathing Technique</p>
+      <p style="color:#B88DD4; font-size:12px">Inhale 4s · Hold 7s · Exhale 8s · Repeat</p>
+      <div class="breath-circle" id="breath-circle">Press Start</div>
+      <p id="breath-instruction" style="color:#F5BC9F; font-weight:700; font-size:15px; margin-bottom:16px; height:20px"></p>
+      <button class="btn-primary" id="breath-btn" onclick="startBreathing()">▶ Start</button>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="section-title">💡 Study Wellness Tips</div>
+    <div class="tip-card">⏰ <strong>Pomodoro Method:</strong> Study for 25 minutes, then take a 5-minute break. After 4 rounds, take a longer 20-minute break.</div>
+    <div class="tip-card">💧 <strong>Stay Hydrated:</strong> Even mild dehydration affects concentration. Keep water nearby while studying.</div>
+    <div class="tip-card">😴 <strong>Sleep is revision:</strong> Your brain consolidates memories during sleep. Pulling all-nighters backfires — aim for 7–8 hours before exams.</div>
+    <div class="tip-card">🚶 <strong>Move your body:</strong> A 10-minute walk between study sessions improves focus and reduces anxiety significantly.</div>
+    <div class="tip-card">📵 <strong>Phone-free zones:</strong> Put your phone in another room while studying. Even just seeing it reduces cognitive capacity.</div>
+
+    <!-- Crisis Resources -->
+    <div class="section-title">🆘 If You Need More Help</div>
+    <p style="color:#B88DD4; font-size:13px; margin-bottom:14px">You don't have to go through it alone. These are always available.</p>
+    <a class="resource-card" href="https://www.iCall.iitb.ac.in" target="_blank">
+      <div class="resource-icon">📞</div>
+      <div>
+        <div style="font-weight:700; font-size:14px">iCall (India)</div>
+        <div style="color:#B88DD4; font-size:12px">Free counselling helpline — 9152987821</div>
+      </div>
+    </a>
+    <a class="resource-card" href="https://www.thetrevorproject.org" target="_blank">
+      <div class="resource-icon">💜</div>
+      <div>
+        <div style="font-weight:700; font-size:14px">The Trevor Project</div>
+        <div style="color:#B88DD4; font-size:12px">Support for LGBTQ+ youth — 1-866-488-7386</div>
+      </div>
+    </a>
+    <a class="resource-card" href="https://www.crisistextline.org" target="_blank">
+      <div class="resource-icon">💬</div>
+      <div>
+        <div style="font-weight:700; font-size:14px">Crisis Text Line</div>
+        <div style="color:#B88DD4; font-size:12px">Text HOME to 741741 — free, 24/7</div>
+      </div>
+    </a>
+    <a class="resource-card" href="https://findahelpline.com" target="_blank">
+      <div class="resource-icon">🌍</div>
+      <div>
+        <div style="font-weight:700; font-size:14px">Find a Helpline</div>
+        <div style="color:#B88DD4; font-size:12px">Find crisis support in any country</div>
+      </div>
+    </a>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    let selectedMood = '';
+
+    function selectMood(btn, mood, emoji) {
+      selectedMood = mood;
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('mood-followup').style.display = 'block';
+      document.getElementById('ai-response').style.display = 'none';
+    }
+
+    async function getMoodSupport() {
+      if (!selectedMood) return;
+      const detail = document.getElementById('mood-detail').value.trim();
+
+      const prompt = `A student is feeling "${selectedMood}" right now. ${detail ? 'They said: "' + detail + '"' : ''}
+      
+Please respond as a warm, caring study companion. Give them:
+1. A brief empathetic acknowledgement (1-2 sentences)
+2. 2-3 practical, gentle suggestions suited to how they feel
+3. A short encouraging closing message
+
+Keep the tone warm, non-clinical, and age-appropriate for a student. Do not diagnose anything.`;
+
+      document.getElementById('ai-loading').style.display = 'block';
+      document.getElementById('support-btn').disabled = true;
+      document.getElementById('ai-response').style.display = 'none';
+
+      const data = await apiPost('/ai/chat', {
+        messages: [{ role: 'user', content: prompt }]
+      });
+
+      document.getElementById('ai-loading').style.display = 'none';
+      document.getElementById('support-btn').disabled = false;
+
+      const box = document.getElementById('ai-response');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <p style="color:#F5BC9F; font-weight:700; margin-bottom:10px">💜 StudyBuddy says:</p>
+        <p style="white-space:pre-wrap">${data.reply}</p>`;
+    }
+
+    // ── Breathing Exercise ────────────────────────────────
+    let breathInterval = null;
+    let breathRunning = false;
+
+    function startBreathing() {
+      if (breathRunning) {
+        clearTimeout(breathInterval);
+        breathRunning = false;
+        document.getElementById('breath-btn').textContent = '▶ Start';
+        document.getElementById('breath-circle').className = 'breath-circle';
+        document.getElementById('breath-circle').textContent = 'Press Start';
+        document.getElementById('breath-instruction').textContent = '';
+        return;
+      }
+      breathRunning = true;
+      document.getElementById('breath-btn').textContent = '⏹ Stop';
+      runBreathCycle();
+    }
+
+    function runBreathCycle() {
+      if (!breathRunning) return;
+      const circle = document.getElementById('breath-circle');
+      const instruction = document.getElementById('breath-instruction');
+
+      // Inhale — 4 seconds
+      circle.textContent = 'Breathe In';
+      instruction.textContent = 'Inhale slowly... 4s';
+      circle.className = 'breath-circle inhale';
+
+      breathInterval = setTimeout(() => {
+        if (!breathRunning) return;
+        // Hold — 7 seconds
+        circle.textContent = 'Hold';
+        instruction.textContent = 'Hold your breath... 7s';
+
+        breathInterval = setTimeout(() => {
+          if (!breathRunning) return;
+          // Exhale — 8 seconds
+          circle.textContent = 'Breathe Out';
+          instruction.textContent = 'Exhale slowly... 8s';
+          circle.className = 'breath-circle exhale';
+
+          breathInterval = setTimeout(() => {
+            if (breathRunning) runBreathCycle();
+          }, 8000);
+        }, 7000);
+      }, 4000);
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  </script>
+</body>
+</html>

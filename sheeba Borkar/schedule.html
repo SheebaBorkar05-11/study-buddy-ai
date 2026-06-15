@@ -1,0 +1,197 @@
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Buddy — Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .subject-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .remove-btn {
+      background: rgba(198,40,40,0.3);
+      border: 1px solid rgba(244,67,54,0.3);
+      color: #ff8a80;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .timetable {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .day-card {
+      background: rgba(61,35,82,0.7);
+      border: 1px solid rgba(155,107,191,0.2);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .day-label {
+      color: #F5BC9F;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(155,107,191,0.2);
+    }
+    .time-slot {
+      background: rgba(92,52,120,0.4);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .time-slot .time { color: #E8856A; font-size: 11px; font-weight: 700; }
+    .time-slot .subject { font-size: 13px; font-weight: 700; margin: 2px 0; }
+    .time-slot .task { color: #B88DD4; font-size: 11px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Study<span>Buddy</span> 📚</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Home</a>
+      <a href="chatbot.html">Chat</a>
+      <a href="notes.html">Notes</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="schedule.html" class="active">Schedule</a>
+      <a href="todo.html">To-Do</a>
+      <a href="mental-health.html">Wellness</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 style="font-size:22px; font-weight:800; margin-bottom:4px">📅 Study Schedule</h2>
+    <p style="color:#B88DD4; font-size:13px; margin-bottom:24px">Tell AI your subjects and it builds your weekly plan.</p>
+
+    <div class="card" style="margin-bottom:20px">
+      <p style="font-weight:700; margin-bottom:12px; color:#D4B3E8">Your Subjects</p>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:10px; margin-bottom:8px">
+        <span style="font-size:12px; color:#B88DD4; font-weight:700">Subject</span>
+        <span style="font-size:12px; color:#B88DD4; font-weight:700">Priority</span>
+        <span style="font-size:12px; color:#B88DD4; font-weight:700">Difficulty</span>
+        <span></span>
+      </div>
+      <div id="subjects-list">
+        <div class="subject-row">
+          <input class="sub-name" type="text" placeholder="e.g. Mathematics">
+          <select class="sub-priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select class="sub-difficulty">
+            <option value="hard">Hard</option>
+            <option value="medium" selected>Medium</option>
+            <option value="easy">Easy</option>
+          </select>
+          <button class="remove-btn" onclick="removeRow(this)">✕</button>
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="addSubjectRow()" style="margin-top:10px; width:100%">+ Add Subject</button>
+
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(155,107,191,0.2)">
+        <label style="display:block; margin-bottom:6px; font-size:13px; font-weight:600; color:#D4B3E8">Available study hours per day</label>
+        <input type="number" id="hours" value="4" min="1" max="12" style="max-width:120px">
+      </div>
+
+      <button class="btn-primary" onclick="generateSchedule()" style="margin-top:20px; width:100%" id="gen-btn">
+        ✨ Generate My Schedule
+      </button>
+    </div>
+
+    <div id="loading" style="display:none; text-align:center; padding:30px">
+      <span class="spinner"></span>
+      <p style="color:#B88DD4; font-size:13px; margin-top:10px">AI is building your plan...</p>
+    </div>
+
+    <div id="schedule-output"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    function addSubjectRow() {
+      const row = document.createElement('div');
+      row.className = 'subject-row';
+      row.innerHTML = `
+        <input class="sub-name" type="text" placeholder="Subject name">
+        <select class="sub-priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select class="sub-difficulty">
+          <option value="hard">Hard</option>
+          <option value="medium" selected>Medium</option>
+          <option value="easy">Easy</option>
+        </select>
+        <button class="remove-btn" onclick="removeRow(this)">✕</button>`;
+      document.getElementById('subjects-list').appendChild(row);
+    }
+
+    function removeRow(btn) {
+      const rows = document.querySelectorAll('.subject-row');
+      if (rows.length > 1) btn.closest('.subject-row').remove();
+    }
+
+    async function generateSchedule() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const hours = document.getElementById('hours').value;
+      const subjects = Array.from(document.querySelectorAll('.subject-row')).map(row => ({
+        name: row.querySelector('.sub-name').value.trim(),
+        priority: row.querySelector('.sub-priority').value,
+        difficulty: row.querySelector('.sub-difficulty').value,
+      })).filter(s => s.name);
+
+      if (!subjects.length) return alert('Please add at least one subject.');
+
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('schedule-output').innerHTML = '';
+      document.getElementById('gen-btn').disabled = true;
+
+      const data = await apiPost('/schedule/generate', { subjects, hoursPerDay: hours, userId: user.id });
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('gen-btn').disabled = false;
+      renderSchedule(data.schedule);
+    }
+
+    function renderSchedule(schedule) {
+      const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      let html = '<h3 style="font-size:15px; font-weight:800; margin-bottom:16px; color:#D4B3E8">Your Weekly Plan 📅</h3><div class="timetable">';
+      days.forEach(day => {
+        const slots = schedule[day] || [];
+        html += `<div class="day-card"><div class="day-label">${day}</div>`;
+        if (slots.length === 0) {
+          html += `<p style="color:#B88DD4; font-size:12px">Rest day 😌</p>`;
+        } else {
+          slots.forEach(s => {
+            html += `<div class="time-slot">
+              <div class="time">${s.start_time} – ${s.end_time}</div>
+              <div class="subject">${s.subject}</div>
+              <div class="task">${s.task}</div>
+            </div>`;
+          });
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+      document.getElementById('schedule-output').innerHTML = html;
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  </script>
+</body>
+</html>

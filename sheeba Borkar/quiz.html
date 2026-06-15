@@ -1,0 +1,168 @@
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Buddy — Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(155,107,191,0.3);
+      background: rgba(61,35,82,0.6);
+      color: #F7EEFF;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #E8856A;
+      background: rgba(92,52,120,0.7);
+    }
+    .option-btn.correct { background: #1b5e20 !important; border-color: #4caf50 !important; }
+    .option-btn.wrong   { background: #7f0000 !important; border-color: #f44336 !important; }
+    .progress-bar {
+      height: 6px;
+      background: rgba(155,107,191,0.2);
+      border-radius: 6px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9B6BBF, #E8856A);
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Study<span>Buddy</span> 📚</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Home</a>
+      <a href="chatbot.html">Chat</a>
+      <a href="notes.html">Notes</a>
+      <a href="quiz.html" class="active">Quiz</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="todo.html">To-Do</a>
+      <a href="mental-health.html">Wellness</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width:680px">
+
+    <!-- Step 1: Input notes -->
+    <div id="input-section">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:4px">📝 Quiz Generator</h2>
+      <p style="color:#B88DD4; font-size:13px; margin-bottom:24px">Paste your notes and AI will generate 10 questions for you.</p>
+      <div class="card">
+        <div class="form-group" style="margin-bottom:16px">
+          <label style="display:block; margin-bottom:6px; font-size:13px; font-weight:600; color:#D4B3E8">Paste your notes</label>
+          <textarea id="notes-input" rows="9" placeholder="Paste the topic or notes you want to be quizzed on..."></textarea>
+        </div>
+        <button class="btn-primary" id="generate-btn" onclick="generateQuiz()" style="width:100%">
+          ✨ Generate Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Quiz -->
+    <div id="quiz-section" style="display:none">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <h2 style="font-size:20px; font-weight:800">📝 Quiz</h2>
+        <span id="q-counter" style="color:#B88DD4; font-size:13px; font-weight:600"></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="card">
+        <p id="question-text" style="font-size:16px; font-weight:700; margin-bottom:20px; line-height:1.5"></p>
+        <div id="options"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    let questions = [], current = 0, score = 0;
+
+    async function generateQuiz() {
+      const notesText = document.getElementById('notes-input').value.trim();
+      if (!notesText) return alert('Please paste your notes first.');
+      const user = JSON.parse(localStorage.getItem('user'));
+      const btn = document.getElementById('generate-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Generating...';
+
+      const data = await apiPost('/quiz/generate', { notesText, userId: user.id, subjectId: 1 });
+      questions = data.questions;
+      current = 0; score = 0;
+
+      document.getElementById('input-section').style.display = 'none';
+      document.getElementById('quiz-section').style.display = 'block';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (current >= questions.length) return showResult();
+      const q = questions[current];
+      const pct = (current / questions.length) * 100;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('q-counter').textContent = `${current + 1} / ${questions.length}`;
+      document.getElementById('question-text').textContent = q.question;
+      const optBox = document.getElementById('options');
+      optBox.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt[0], btn);
+        optBox.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, btn) {
+      const correct = questions[current].answer;
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent[0] === correct) b.classList.add('correct');
+      });
+      if (selected === correct) score++;
+      else btn.classList.add('wrong');
+      setTimeout(() => { current++; showQuestion(); }, 1000);
+    }
+
+    function showResult() {
+      const pct = Math.round((score / questions.length) * 100);
+      const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪';
+      document.getElementById('quiz-section').innerHTML = `
+        <div class="card" style="text-align:center; padding:50px 30px">
+          <div style="font-size:60px; margin-bottom:16px">${emoji}</div>
+          <h2 style="font-size:24px; margin-bottom:8px">Quiz Complete!</h2>
+          <p style="color:#B88DD4; margin-bottom:16px">Here's how you did</p>
+          <div style="font-size:56px; font-weight:800; color:#E8856A">${score}/${questions.length}</div>
+          <div style="color:#F5BC9F; font-size:18px; margin:8px 0 28px">${pct}%</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+            <button class="btn-primary" onclick="location.reload()">🔁 Try Again</button>
+            <button class="btn-secondary" onclick="window.location.href='notes.html'">📄 Back to Notes</button>
+          </div>
+        </div>`;
+    }
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  </script>
+</body>
+</html>
